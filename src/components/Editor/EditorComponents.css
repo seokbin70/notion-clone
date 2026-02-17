@@ -1,0 +1,36 @@
+.bubble-menu,
+.floating-menu {
+    display: flex;
+    background-color: var(--bg-primary);
+    padding: 0.2rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-light);
+}
+
+.bubble-menu button,
+.floating-menu button {
+    border: none;
+    background: none;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bubble-menu button:hover,
+.floating-menu button:hover {
+    background-color: var(--hover-bg);
+}
+
+.bubble-menu button.is-active,
+.floating-menu button.is-active {
+    background-color: #e6f7ff;
+    /* Light blue for active state */
+    color: #0077ff;
+}

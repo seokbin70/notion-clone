@@ -1,0 +1,168 @@
+.editor-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.cover-image-container {
+    height: 30vh;
+    width: 100%;
+    position: relative;
+    background-color: var(--bg-secondary);
+    overflow: hidden;
+    margin-bottom: -40px;
+    /* Overlap with icon */
+    display: none;
+}
+
+.cover-image-container.has-cover {
+    display: block;
+}
+
+.cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-actions {
+    position: absolute;
+    bottom: 10px;
+    right: 20px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.cover-image-container:hover .cover-actions {
+    opacity: 1;
+}
+
+.change-cover-btn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+.editor-header {
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+    padding-top: 40px;
+    /* Space for cover overlap if no cover? No, handled dynamically */
+}
+
+.editor-header.has-cover {
+    padding-top: 0;
+}
+
+
+.editor-icon {
+    font-size: 78px;
+    margin-bottom: 12px;
+    margin-left: -4px;
+    cursor: pointer;
+    transition: transform 0.1s;
+    display: inline-block;
+}
+
+.editor-icon:hover {
+    transform: scale(1.05);
+}
+
+.add-cover-btn {
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    height: 20px;
+}
+
+.editor-header:hover .add-cover-btn {
+    opacity: 1;
+}
+
+.editor-title-input {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--text-primary);
+    border: none;
+    background: transparent;
+    width: 100%;
+    outline: none;
+    padding: 0;
+    height: 1.2em;
+}
+
+.editor-title-input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.4;
+}
+
+.editor-content {
+    flex: 1;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-primary);
+}
+
+/* Tiptap specific styles */
+.ProseMirror {
+    outline: none;
+    min-height: 200px;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+    color: #adb5bd;
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
+}
+
+.ProseMirror h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+}
+
+.ProseMirror h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 1.4em;
+    margin-bottom: 0.4em;
+}
+
+.ProseMirror h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 1.2em;
+    margin-bottom: 0.2em;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+    padding: 0 1rem;
+}
+
+.ProseMirror blockquote {
+    border-left: 3px solid var(--border-light);
+    padding-left: 1rem;
+    margin-left: 0;
+    color: var(--text-secondary);
+}

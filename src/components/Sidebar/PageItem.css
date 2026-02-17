@@ -1,0 +1,105 @@
+.page-item-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 12px;
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 14px;
+    min-height: 28px;
+    transition: background 0.1s;
+    position: relative;
+    user-select: none;
+}
+
+.page-item:hover {
+    background: var(--hover-bg);
+}
+
+.page-item.is-active {
+    background: #efefef;
+    font-weight: 500;
+}
+
+.toggle-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    margin-right: 2px;
+    transition: background 0.2s;
+}
+
+.toggle-button:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+}
+
+.toggle-button.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Show toggle button on hover even if no children, to hint capability? No, Notion style is usually hidden until children exist or added */
+
+.page-icon {
+    margin-right: 8px;
+    color: var(--text-secondary);
+    display: flex;
+    font-size: 16px;
+}
+
+.page-title {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+}
+
+.page-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.page-actions.is-visible {
+    opacity: 1;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--text-primary);
+}
+
+.page-no-children {
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
